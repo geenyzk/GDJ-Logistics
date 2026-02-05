@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GDJ Logistics - Global Freight & Warehousing Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Sora', 'sans-serif']
+          },
+          colors: { 
+            brand: '#5B21B6',
+            accent: '#0EA5E9'
+          },
+          backgroundImage: {
+            'gradient-brand': 'linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%)',
+            'gradient-accent': 'linear-gradient(135deg, #0EA5E9 0%, #00D9FF 100%)',
+            'gradient-dark': 'linear-gradient(135deg, #1F2937 0%, #111827 100%)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-in {
+      animation: slideInUp 0.6s ease-out;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    .glass-shine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+      animation: shimmer 0.6s ease-in-out;
+      pointer-events: none;
+    }
+    a, button {
+      position: relative;
+      overflow: hidden;
+    }
+    a:not(footer *):hover::before, button:not(footer *):hover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+      animation: shimmer 0.6s ease-in-out;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+  <!-- Sidebar Navigation -->
+  <nav class="fixed left-0 top-0 h-screen w-64 bg-gradient-dark text-white z-50 flex flex-col shadow-2xl hidden md:flex">
+    <!-- Logo -->
+    <div class="p-6 border-b border-gray-700">
+      <a href="index.html" class="flex items-center gap-3 font-heading font-bold text-xl hover:opacity-80 transition">
+        <div class="w-10 h-10 bg-gradient-brand rounded-xl flex items-center justify-center text-white text-sm font-bold">GDJ</div>
+        <span>GDJ Logistics</span>
+      </a>
+    </div>
+    
+    <!-- Navigation Links -->
+    <ul class="flex-1 flex flex-col gap-2 p-6 overflow-y-auto">
+      <li><a href="index.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Home</a></li>
+      <li><a href="about.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">About</a></li>
+      <li><a href="services.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Services</a></li>
+      <li><a href="contact.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Contact</a></li>
+    </ul>
+    
+    <!-- Footer Info -->
+    <div class="p-6 border-t border-gray-700 text-xs text-gray-400 space-y-2">
+      <p class="font-semibold text-gray-300">Quick Contact</p>
+      <a href="tel:+442035552030" class="hover:text-brand transition">+44 (0) 203 555 2030</a>
+      <p>14 Maritime House<br>London, UK</p>
+    </div>
+  </nav>
+
+  <!-- Mobile Header -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100 md:hidden">
+    <div class="flex items-center justify-between px-6 py-4">
+      <a href="index.html" class="flex items-center gap-2 font-heading font-bold text-lg">
+        <div class="w-9 h-9 bg-gradient-brand rounded-lg flex items-center justify-center text-white text-xs font-bold">GDJ</div>
+        <span>GDJ</span>
+      </a>
+      <button id="mobile-menu-btn" class="flex flex-col gap-1.5 p-2">
+        <span class="w-6 h-0.5 bg-gray-900 transition"></span>
+        <span class="w-6 h-0.5 bg-gray-900 transition"></span>
+        <span class="w-6 h-0.5 bg-gray-900 transition"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-0 z-30 md:hidden">
+    <div id="drawer-overlay" class="absolute inset-0 bg-black opacity-0 invisible transition-all duration-300"></div>
+    <nav id="drawer-menu" class="absolute top-0 left-0 h-screen w-72 bg-gradient-dark text-white shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+      <!-- Logo -->
+      <div class="p-6 border-b border-gray-700">
+        <a href="index.html" class="flex items-center gap-3 font-heading font-bold text-xl">
+          <div class="w-10 h-10 bg-gradient-brand rounded-xl flex items-center justify-center text-white text-sm font-bold">GDJ</div>
+          <span>GDJ Logistics</span>
+        </a>
+      </div>
+      
+      <!-- Navigation Links -->
+      <ul class="flex-1 flex flex-col gap-2 p-6">
+        <li><a href="index.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Home</a></li>
+        <li><a href="about.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">About</a></li>
+        <li><a href="services.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Services</a></li>
+        <li><a href="contact.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Contact</a></li>
+      </ul>
+      
+      <!-- Footer Info -->
+      <div class="p-6 border-t border-gray-700 text-sm text-gray-400 space-y-3">
+        <p class="font-semibold text-gray-300">Quick Contact</p>
+        <a href="tel:+442035552030" class="hover:text-brand transition block">+44 (0) 203 555 2030</a>
+        <p>14 Maritime House<br>London, UK</p>
+      </div>
+    </nav>
+  </div>
+
+  <main class="md:ml-64">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-12 sm:py-20 md:py-40 bg-gradient-to-br from-gray-50 via-white to-blue-50">
+      <!-- Enhanced decorative elements -->
+      <div class="absolute top-20 right-0 w-96 h-96 bg-brand/15 rounded-full blur-3xl animate-pulse"></div>
+      <div class="absolute bottom-0 left-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s"></div>
+      <div class="absolute top-1/2 left-1/4 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl"></div>
+      
+      <div class="relative max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Left Content -->
+          <div class="space-y-6 sm:space-y-8 animate-slide-in">
+            <div class="space-y-4">
+              <div class="inline-block">
+                <span class="text-sm font-semibold text-brand bg-blue-100 px-4 py-2 rounded-full">🚀 Trusted by global brands</span>
+              </div>
+              <h1 class="font-heading text-3xl sm:text-5xl md:text-7xl font-bold leading-tight text-gray-900 mb-4 sm:mb-6 bg-gradient-to-r from-gray-900 via-brand to-gray-900 bg-clip-text text-transparent">
+                Lorem Ipsum<br><span class="">Dolor Sit Amet</span>
+              </h1>
+            </div>
+            <p class="text-base sm:text-lg md:text-xl text-gray-600 leading-relaxed max-w-lg">
+              Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.
+            </p>
+            <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-6 sm:pt-8">
+              <a href="contact.html" class="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-brand text-white rounded-xl font-semibold hover:shadow-2xl hover:shadow-brand/40 hover:scale-105 transition-all duration-300 transform text-center">
+                Get Started
+              </a>
+              <a href="services.html" class="px-6 sm:px-8 py-3 sm:py-4 border-2 border-brand text-brand rounded-xl font-semibold hover:bg-brand hover:text-white transition-all duration-300 hover:shadow-lg text-center">
+                Explore Services
+              </a>
+            </div>
+            <!-- Stats Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-gray-200">
+              <div>
+                <p class="text-2xl sm:text-3xl font-heading font-bold text-brand">14+</p>
+                <p class="text-xs sm:text-sm text-gray-600 mt-1">Years of Experience</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-heading font-bold text-brand">120+</p>
+                <p class="text-xs sm:text-sm text-gray-600 mt-1">Global Partners</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-heading font-bold text-brand">24/7</p>
+                <p class="text-xs sm:text-sm text-gray-600 mt-1">Support Available</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Image -->
+          <div class="relative hidden md:block">
+            <div class="relative z-10 animate-float">
+              <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="Logistics operations" class="rounded-2xl shadow-2xl">
+              <div class="absolute inset-0 bg-gradient-brand/20 rounded-2xl"></div>
+            </div>
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-accent/10 rounded-full blur-2xl z-0"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="py-12 sm:py-16 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 sm:mb-16">
+          <h3 class="text-lg sm:text-xl md:text-2xl font-semibold text-gray-700">Trusted by leading companies worldwide</h3>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+          <!-- Company Logo 1 -->
+          <div class="flex items-center justify-center p-6 sm:p-8 bg-gray-50 rounded-xl border border-gray-200 hover:border-brand hover:shadow-lg hover:bg-white transition-all duration-300">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/FedEx_logo.svg/1200px-FedEx_logo.svg.png" alt="FedEx" class="h-12 sm:h-16 object-contain opacity-70 hover:opacity-100 transition-opacity">
+          </div>
+
+          <!-- Company Logo 2 -->
+          <div class="flex items-center justify-center p-6 sm:p-8 bg-gray-50 rounded-xl border border-gray-200 hover:border-brand hover:shadow-lg hover:bg-white transition-all duration-300">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/UPS_logo.svg/1200px-UPS_logo.svg.png" alt="UPS" class="h-12 sm:h-16 object-contain opacity-70 hover:opacity-100 transition-opacity">
+          </div>
+
+          <!-- Company Logo 3 -->
+          <div class="flex items-center justify-center p-6 sm:p-8 bg-gray-50 rounded-xl border border-gray-200 hover:border-brand hover:shadow-lg hover:bg-white transition-all duration-300">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/DHL_Logo.svg/1200px-DHL_Logo.svg.png" alt="DHL" class="h-12 sm:h-16 object-contain opacity-70 hover:opacity-100 transition-opacity">
+          </div>
+
+          <!-- Company Logo 4 -->
+          <div class="flex items-center justify-center p-6 sm:p-8 bg-gray-50 rounded-xl border border-gray-200 hover:border-brand hover:shadow-lg hover:bg-white transition-all duration-300">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/TNT_Express_2016_logo.svg/1200px-TNT_Express_2016_logo.svg.png" alt="TNT" class="h-12 sm:h-16 object-contain opacity-70 hover:opacity-100 transition-opacity">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-12 sm:py-20 md:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 sm:mb-16">
+          <h2 class="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 sm:mb-6">Lorem Ipsum Dolor</h2>
+          <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Feature 1 -->
+          <div class="group p-6 sm:p-8 bg-gradient-to-br from-blue-50/80 to-cyan-50/50 rounded-2xl border border-blue-200/60 hover:border-brand hover:shadow-2xl transition-all duration-500 backdrop-blur-sm">
+            <div class="w-14 h-14 bg-gradient-brand rounded-xl flex items-center justify-center text-white text-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 shadow-lg">
+              ⚡
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-900 mb-3">Lorem Ipsum</h3>
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua quis nostrud.</p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="group p-6 sm:p-8 bg-gradient-to-br from-purple-50/80 to-pink-50/50 rounded-2xl border border-purple-200/60 hover:border-brand hover:shadow-2xl transition-all duration-500 backdrop-blur-sm">
+            <div class="w-14 h-14 bg-gradient-brand rounded-xl flex items-center justify-center text-white text-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 shadow-lg">
+              🎯
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-900 mb-3">Dolor Sit</h3>
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed">Consectetur adipiscing elit sed do eiusmod tempor incididunt voluptate velit.</p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="group p-6 sm:p-8 bg-gradient-to-br from-emerald-50/80 to-cyan-50/50 rounded-2xl border border-emerald-200/60 hover:border-brand hover:shadow-2xl transition-all duration-500 backdrop-blur-sm">
+            <div class="w-14 h-14 bg-gradient-brand rounded-xl flex items-center justify-center text-white text-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 shadow-lg">
+              🌍
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-900 mb-3">Amet Consectetur</h3>
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-12 sm:py-20 md:py-28 bg-gradient-to-b from-gray-50 to-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-12 sm:mb-16 flex-col md:flex-row gap-6">
+          <div>
+            <h2 class="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">Lorem Services</h2>
+            <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl">
+              Sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore dolore.
+            </p>
+          </div>
+          <a href="services.html" class="text-brand hover:text-accent font-semibold text-lg whitespace-nowrap">
+            View all →
+          </a>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Service 1 -->
+          <div class="group relative bg-white p-8 rounded-2xl border border-gray-200 hover:border-brand hover:shadow-2xl transition-all duration-500 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 group-hover:bg-brand/10 transition-all duration-300"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-brand/0 to-brand/0 group-hover:from-brand/5 group-hover:to-brand/0 transition-all duration-300"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-gradient-to-br from-brand to-blue-600 text-white rounded-xl flex items-center justify-center text-lg font-bold mb-5 shadow-lg">📦</div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-900 mb-3">Lorem Ipsum</h3>
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-5">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a href="services.html" class="inline-flex items-center gap-2 text-brand hover:text-brand font-semibold text-sm group/link">
+                Learn more 
+                <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="group relative bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 hover:border-brand hover:shadow-2xl transition-all duration-500 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 group-hover:bg-brand/10 transition-all duration-300"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-gradient-to-br from-brand to-blue-600 text-white rounded-xl flex items-center justify-center text-lg font-bold mb-5 shadow-lg">🏭</div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-900 mb-3">Dolor Sit Amet</h3>
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-5">Consectetur adipiscing elit sed do eiusmod tempor incididunt.</p>
+              <a href="services.html" class="inline-flex items-center gap-2 text-brand hover:text-brand font-semibold text-sm group/link">
+                Learn more 
+                <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="group relative bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 hover:border-brand hover:shadow-2xl transition-all duration-500 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 group-hover:bg-brand/10 transition-all duration-300"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-gradient-to-br from-brand to-blue-600 text-white rounded-xl flex items-center justify-center text-lg font-bold mb-5 shadow-lg">📋</div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-900 mb-3">Consectetur Sit</h3>
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-5">Sed do eiusmod tempor incididunt voluptate velit.</p>
+              <a href="services.html" class="inline-flex items-center gap-2 text-brand hover:text-brand font-semibold text-sm group/link">
+                Learn more 
+                <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="group relative bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 hover:border-brand hover:shadow-2xl transition-all duration-500 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 group-hover:bg-brand/10 transition-all duration-300"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-gradient-to-br from-brand to-blue-600 text-white rounded-xl flex items-center justify-center text-lg font-bold mb-5 shadow-lg">🚚</div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-900 mb-3">Adipiscing Elit</h3>
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-5">Sed ut perspiciatis unde omnis iste natus error.</p>
+              <a href="services.html" class="inline-flex items-center gap-2 text-brand hover:text-brand font-semibold text-sm group/link">
+                Learn more 
+                <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="group relative bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 hover:border-brand hover:shadow-2xl transition-all duration-500 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 group-hover:bg-brand/10 transition-all duration-300"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-gradient-to-br from-brand to-blue-600 text-white rounded-xl flex items-center justify-center text-lg font-bold mb-5 shadow-lg">✨</div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-900 mb-3">Tempor Incididunt</h3>
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-5">Ut labore et dolore magna aliqua sed.</p>
+              <a href="services.html" class="inline-flex items-center gap-2 text-brand hover:text-brand font-semibold text-sm group/link">
+                Learn more 
+                <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="group relative bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 hover:border-brand hover:shadow-2xl transition-all duration-500 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 group-hover:bg-brand/10 transition-all duration-300"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-gradient-to-br from-brand to-blue-600 text-white rounded-xl flex items-center justify-center text-lg font-bold mb-5 shadow-lg">📊</div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-gray-900 mb-3">Labore Dolore</h3>
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-5">Magna aliqua consectetur adipiscing elit.</p>
+              <a href="services.html" class="inline-flex items-center gap-2 text-brand hover:text-brand font-semibold text-sm group/link">
+                Learn more 
+                <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="relative py-24 md:py-40 overflow-hidden">
+      <!-- Gradient background -->
+      <div class="absolute inset-0 bg-gradient-to-br from-brand via-brand/80 to-gray-900"></div>
+      
+      <!-- Decorative elements -->
+      <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -mr-48"></div>
+      <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl -mb-40"></div>
+      <div class="absolute top-1/3 left-0 w-72 h-72 bg-purple-400/15 rounded-full blur-3xl -ml-36"></div>
+
+      <div class="relative max-w-4xl mx-auto px-6 text-center z-10">
+        <!-- Badge -->
+        <div class="inline-block mb-6">
+          <span class="px-4 py-2 bg-white/20 backdrop-blur-md text-white rounded-full text-sm font-semibold border border-white/30">Transform Your Business</span>
+        </div>
+        
+        <h2 class="font-heading text-4xl md:text-6xl font-bold text-white mb-8 leading-tight">
+          Lorem Ipsum Dolor Sit Amet
+        </h2>
+        
+        <p class="text-lg md:text-xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed">
+          Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua adipisicing elit sed.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a href="contact.html" class="group px-8 py-4 bg-white text-brand rounded-xl font-bold hover:shadow-2xl hover:shadow-white/50 hover:scale-110 transition-all duration-300 transform flex items-center gap-2">
+            <span>Start Free Consultation</span>
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+          </a>
+          <a href="services.html" class="group px-8 py-4 border-2 border-white text-white rounded-xl font-bold hover:bg-white hover:text-brand transition-all duration-300 hover:shadow-xl flex items-center gap-2">
+            <span>View All Services</span>
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="py-16 md:py-20 bg-white relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <p class="text-gray-600 font-semibold text-lg">Trusted by leading companies worldwide</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-center">
+          <div class="h-12 bg-gradient-to-r from-gray-300 to-gray-400 rounded-lg opacity-50 hover:opacity-70 transition-opacity"></div>
+          <div class="h-12 bg-gradient-to-r from-gray-300 to-gray-400 rounded-lg opacity-50 hover:opacity-70 transition-opacity"></div>
+          <div class="h-12 bg-gradient-to-r from-gray-300 to-gray-400 rounded-lg opacity-50 hover:opacity-70 transition-opacity"></div>
+          <div class="h-12 bg-gradient-to-r from-gray-300 to-gray-400 rounded-lg opacity-50 hover:opacity-70 transition-opacity"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-dark text-gray-300 py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+        <!-- Company Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-brand rounded-xl flex items-center justify-center text-white font-bold text-sm">GDJ</div>
+            <div>
+              <h3 class="font-heading font-bold text-white text-lg">GDJ Logistics</h3>
+              <p class="text-xs text-gray-400">Global Solutions</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing.
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-heading font-bold text-white mb-5">Company</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="index.html" class="text-gray-400 hover:text-brand transition">Home</a></li>
+            <li><a href="about.html" class="text-gray-400 hover:text-brand transition">About</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Services</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-brand transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-heading font-bold text-white mb-5">Services</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Freight Forwarding</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Warehousing</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Customs</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Last-Mile</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-heading font-bold text-white mb-5">Get in Touch</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="tel:+442035552030" class="text-gray-400 hover:text-brand transition">+44 (0) 203 555 2030</a></li>
+            <li><a href="mailto:hello@gdjlogistics.com" class="text-gray-400 hover:text-brand transition">hello@gdjlogistics.com</a></li>
+            <li class="text-gray-400">14 Maritime House<br>London, UK</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+        <p>&copy; 2026 GDJ Logistics Services Ltd. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-brand transition">Privacy Policy</a>
+          <a href="#" class="hover:text-brand transition">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile drawer menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const drawerMenu = document.getElementById('drawer-menu');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      drawerMenu.classList.toggle('-translate-x-full');
+      drawerOverlay.classList.toggle('invisible');
+      drawerOverlay.classList.toggle('opacity-50');
+    });
+
+    drawerOverlay.addEventListener('click', () => {
+      drawerMenu.classList.add('-translate-x-full');
+      drawerOverlay.classList.add('invisible');
+      drawerOverlay.classList.remove('opacity-50');
+    });
+
+    document.querySelectorAll('#drawer-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        drawerMenu.classList.add('-translate-x-full');
+        drawerOverlay.classList.add('invisible');
+        drawerOverlay.classList.remove('opacity-50');
+      });
+    });
+  </script>
+</body>
+</html>

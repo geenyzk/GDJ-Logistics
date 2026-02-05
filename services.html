@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - GDJ Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Sora', 'sans-serif']
+          },
+          colors: { 
+            brand: '#5B21B6',
+            accent: '#0EA5E9'
+          },
+          backgroundImage: {
+            'gradient-brand': 'linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%)',
+            'gradient-accent': 'linear-gradient(135deg, #0EA5E9 0%, #00D9FF 100%)',
+            'gradient-dark': 'linear-gradient(135deg, #1F2937 0%, #111827 100%)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .animate-slide-in {
+      animation: slideInUp 0.6s ease-out;
+    }
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    a, button {
+      position: relative;
+      overflow: hidden;
+    }
+    a:not(footer *):hover::before, button:not(footer *):hover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+      animation: shimmer 0.6s ease-in-out;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+  <!-- Sidebar Navigation -->
+  <nav class="fixed left-0 top-0 h-screen w-64 bg-gradient-dark text-white z-50 flex flex-col shadow-2xl hidden md:flex">
+    <!-- Logo -->
+    <div class="p-6 border-b border-gray-700">
+      <a href="index.html" class="flex items-center gap-3 font-heading font-bold text-xl hover:opacity-80 transition">
+        <div class="w-10 h-10 bg-gradient-brand rounded-xl flex items-center justify-center text-white text-sm font-bold">GDJ</div>
+        <span>GDJ Logistics</span>
+      </a>
+    </div>
+    
+    <!-- Navigation Links -->
+    <ul class="flex-1 flex flex-col gap-2 p-6 overflow-y-auto">
+      <li><a href="index.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Home</a></li>
+      <li><a href="about.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">About</a></li>
+      <li><a href="services.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Services</a></li>
+      <li><a href="contact.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Contact</a></li>
+    </ul>
+    
+    <!-- Footer Info -->
+    <div class="p-6 border-t border-gray-700 text-xs text-gray-400 space-y-2">
+      <p class="font-semibold text-gray-300">Quick Contact</p>
+      <a href="tel:+442035552030" class="hover:text-brand transition">+44 (0) 203 555 2030</a>
+      <p>14 Maritime House<br>London, UK</p>
+    </div>
+  </nav>
+
+  <!-- Mobile Header -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100 md:hidden">
+    <div class="flex items-center justify-between px-6 py-4">
+      <a href="index.html" class="flex items-center gap-2 font-heading font-bold text-lg">
+        <div class="w-9 h-9 bg-gradient-brand rounded-lg flex items-center justify-center text-white text-xs font-bold">GDJ</div>
+        <span>GDJ</span>
+      </a>
+      <button id="mobile-menu-btn" class="flex flex-col gap-1.5 p-2">
+        <span class="w-6 h-0.5 bg-gray-900 transition"></span>
+        <span class="w-6 h-0.5 bg-gray-900 transition"></span>
+        <span class="w-6 h-0.5 bg-gray-900 transition"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-0 z-30 md:hidden">
+    <div id="drawer-overlay" class="absolute inset-0 bg-black opacity-0 invisible transition-all duration-300"></div>
+    <nav id="drawer-menu" class="absolute top-0 left-0 h-screen w-72 bg-gradient-dark text-white shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+      <!-- Logo -->
+      <div class="p-6 border-b border-gray-700">
+        <a href="index.html" class="flex items-center gap-3 font-heading font-bold text-xl">
+          <div class="w-10 h-10 bg-gradient-brand rounded-xl flex items-center justify-center text-white text-sm font-bold">GDJ</div>
+          <span>GDJ Logistics</span>
+        </a>
+      </div>
+      
+      <!-- Navigation Links -->
+      <ul class="flex-1 flex flex-col gap-2 p-6">
+        <li><a href="index.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Home</a></li>
+        <li><a href="about.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">About</a></li>
+        <li><a href="services.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Services</a></li>
+        <li><a href="contact.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Contact</a></li>
+      </ul>
+      
+      <!-- Footer Info -->
+      <div class="p-6 border-t border-gray-700 text-sm text-gray-400 space-y-3">
+        <p class="font-semibold text-gray-300">Quick Contact</p>
+        <a href="tel:+442035552030" class="hover:text-brand transition block">+44 (0) 203 555 2030</a>
+        <p>14 Maritime House<br>London, UK</p>
+      </div>
+    </nav>
+  </div>
+
+  <main class="md:ml-64">
+    <!-- Hero Section -->
+    <section class="relative min-h-[350px] sm:min-h-[450px] flex items-center py-12 sm:py-16 md:py-24 overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-accent opacity-5 rounded-full blur-3xl -z-10"></div>
+      <div class="absolute bottom-0 left-0 w-80 h-80 bg-gradient-brand opacity-5 rounded-full blur-3xl -z-10"></div>
+      
+      <div class="max-w-7xl mx-auto px-6 w-full">
+        <div class="animate-slide-in">
+          <h1 class="text-2xl sm:text-4xl md:text-6xl font-heading font-bold text-gray-900 mb-4 sm:mb-6">Lorem Services</h1>
+          <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl leading-relaxed mb-6 sm:mb-8">Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem.</p>
+          <a href="contact.html" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-brand text-white rounded-lg font-medium hover:shadow-lg transition">
+            <span>Get Started</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-20">
+          <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">Lorem Core</h2>
+          <div class="w-20 h-1 bg-gradient-brand rounded-full"></div>
+        </div>
+
+        <!-- Services as List -->
+        <div class="space-y-12">
+          <!-- Service 1 -->
+          <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+            <div class="flex-shrink-0">
+              <div class="flex items-center justify-center h-20 w-20 rounded-lg bg-gradient-brand">
+                <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="md:flex-1">
+              <h3 class="text-2xl font-heading font-bold text-gray-900 mb-2">Lorem Ipsum</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing elit sed do.</p>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Ocean FCL/LCL consolidation</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Air freight & express</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Road haulage & distribution</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Door-to-door service</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-200"></div>
+
+          <!-- Service 2 -->
+          <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+            <div class="flex-shrink-0">
+              <div class="flex items-center justify-center h-20 w-20 rounded-lg bg-gradient-brand">
+                <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3v-9"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="md:flex-1">
+              <h3 class="text-2xl font-heading font-bold text-gray-900 mb-2">Dolor Sit Amet</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Bonded warehousing</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Climate control options</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Cross-docking services</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Inventory management</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-200"></div>
+
+          <!-- Service 3 -->
+          <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+            <div class="flex-shrink-0">
+              <div class="flex items-center justify-center h-20 w-20 rounded-lg bg-gradient-brand">
+                <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="md:flex-1">
+              <h3 class="text-2xl font-heading font-bold text-gray-900 mb-2">Adipiscing Elit</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> HS code classification</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Duty optimization</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Free trade zones</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Retailer compliance</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-200"></div>
+
+          <!-- Service 4 -->
+          <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+            <div class="flex-shrink-0">
+              <div class="flex items-center justify-center h-20 w-20 rounded-lg bg-gradient-brand">
+                <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="md:flex-1">
+              <h3 class="text-2xl font-heading font-bold text-gray-900 mb-2">Tempor Incididunt</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">Ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation.</p>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> City & regional delivery</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Route optimization</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Real-time tracking</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Reverse logistics</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-200"></div>
+
+          <!-- Service 5 -->
+          <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+            <div class="flex-shrink-0">
+              <div class="flex items-center justify-center h-20 w-20 rounded-lg bg-gradient-brand">
+                <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="md:flex-1">
+              <h3 class="text-2xl font-heading font-bold text-gray-900 mb-2">Labore Dolore</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">Magna aliqua consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.</p>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Pick & pack operations</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Multi-channel integration</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Returns management</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Fast shipping options</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-200"></div>
+
+          <!-- Service 6 -->
+          <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+            <div class="flex-shrink-0">
+              <div class="flex items-center justify-center h-20 w-20 rounded-lg bg-gradient-brand">
+                <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="md:flex-1">
+              <h3 class="text-2xl font-heading font-bold text-gray-900 mb-2">Consectetur Amet</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Product customization</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Relabeling & kitting</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Quality control</div>
+                <div class="flex items-center gap-2 text-gray-700"><span class="w-1.5 h-1.5 bg-brand rounded-full"></span> Gift packaging</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control Tower -->
+        <div class="mt-20 pt-20 border-t border-gray-200">
+          <div class="flex flex-col md:flex-row gap-12 items-start">
+            <div class="flex-shrink-0">
+              <div class="flex items-center justify-center h-24 w-24 rounded-lg bg-gradient-brand">
+                <svg class="h-12 w-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="md:flex-1">
+              <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">Lorem Monitoring</h2>
+              <p class="text-gray-600 mb-8 leading-relaxed">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing elit sed do eiusmod.</p>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 bg-gradient-brand rounded-full flex-shrink-0"></span>
+                  <span class="text-gray-700">Real-time tracking</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 bg-gradient-brand rounded-full flex-shrink-0"></span>
+                  <span class="text-gray-700">Automated alerts</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 bg-gradient-brand rounded-full flex-shrink-0"></span>
+                  <span class="text-gray-700">Custom dashboards</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 bg-gradient-brand rounded-full flex-shrink-0"></span>
+                  <span class="text-gray-700">API integrations</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 bg-gradient-brand rounded-full flex-shrink-0"></span>
+                  <span class="text-gray-700">Performance reports</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 bg-gradient-brand rounded-full flex-shrink-0"></span>
+                  <span class="text-gray-700">Predictive analytics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Our Services -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-4xl font-heading font-bold text-gray-900 mb-4 text-center">Lorem Ipsum Dolor</h2>
+        <p class="text-xl text-gray-600 text-center mb-16 max-w-2xl mx-auto">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</p>
+        
+        <div class="grid md:grid-cols-3 gap-12">
+          <div>
+            <div class="flex items-center justify-center h-20 w-20 rounded-lg bg-gradient-brand mx-auto mb-6">
+              <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-gray-900 mb-3 text-center">Lorem Ipsum</h3>
+            <p class="text-gray-600 text-center leading-relaxed">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing.</p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-center h-20 w-20 rounded-lg bg-gradient-brand mx-auto mb-6">
+              <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-gray-900 mb-3 text-center">Dolor Sit Amet</h3>
+            <p class="text-gray-600 text-center leading-relaxed">Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore.</p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-center h-20 w-20 rounded-lg bg-gradient-brand mx-auto mb-6">
+              <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20H7m6 0v1m0-1a1 1 0 001-1v-4a6 6 0 00-3-5.197M13 12a1 1 0 00-1 1v4a6 6 0 003 5.197M9 3h6m0 0a1 1 0 00-1-1H10a1 1 0 00-1 1m6 0a1 1 0 011 1v2a1 1 0 01-1 1h-2.757a1 1 0 00-.714.29l-.024.024A1 1 0 0010 9.5V5.5A1 1 0 0011 4.5h2a1 1 0 011 1V3z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-gray-900 mb-3 text-center">Adipiscing Elit</h3>
+            <p class="text-gray-600 text-center leading-relaxed">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="relative bg-gradient-brand text-white py-16 md:py-28 overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-white opacity-5 rounded-full blur-3xl -z-10"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-white opacity-5 rounded-full blur-3xl -z-10"></div>
+      
+      <div class="max-w-3xl mx-auto px-6 text-center relative z-10">
+        <h2 class="text-4xl md:text-5xl font-heading font-bold mb-6">Lorem Ipsum Dolor Sit?</h2>
+        <p class="text-xl text-gray-600 mb-10 leading-relaxed">Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.</p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
+          <a href="contact.html" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-brand rounded-lg font-heading font-bold hover:shadow-xl hover:shadow-blue-400/30 transition transform hover:scale-105 duration-300">
+            <span>Request a Quote</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+          </a>
+          <a href="index.html" class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-white text-white rounded-lg font-heading font-bold hover:bg-white/10 transition">
+            <span>Learn More</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-dark text-gray-300 py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+        <!-- Company Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-brand rounded-xl flex items-center justify-center text-white font-bold text-sm">GDJ</div>
+            <div>
+              <h3 class="font-heading font-bold text-white text-lg">GDJ Logistics</h3>
+              <p class="text-xs text-gray-400">Global Solutions</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Complete end-to-end logistics solutions for modern supply chains.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-heading font-bold text-white mb-5">Company</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="index.html" class="text-gray-400 hover:text-brand transition">Home</a></li>
+            <li><a href="about.html" class="text-gray-400 hover:text-brand transition">About</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Services</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-brand transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-heading font-bold text-white mb-5">Services</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Freight Forwarding</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Warehousing</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Customs</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Last-Mile</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-heading font-bold text-white mb-5">Get in Touch</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="tel:+442035552030" class="text-gray-400 hover:text-brand transition">+44 (0) 203 555 2030</a></li>
+            <li><a href="mailto:hello@gdjlogistics.com" class="text-gray-400 hover:text-brand transition">hello@gdjlogistics.com</a></li>
+            <li class="text-gray-400">14 Maritime House<br>London, UK</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+        <p>&copy; 2026 GDJ Logistics Services Ltd. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-brand transition">Privacy Policy</a>
+          <a href="#" class="hover:text-brand transition">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile drawer menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const drawerMenu = document.getElementById('drawer-menu');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      drawerMenu.classList.toggle('-translate-x-full');
+      drawerOverlay.classList.toggle('invisible');
+      drawerOverlay.classList.toggle('opacity-50');
+    });
+
+    drawerOverlay.addEventListener('click', () => {
+      drawerMenu.classList.add('-translate-x-full');
+      drawerOverlay.classList.add('invisible');
+      drawerOverlay.classList.remove('opacity-50');
+    });
+
+    document.querySelectorAll('#drawer-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        drawerMenu.classList.add('-translate-x-full');
+        drawerOverlay.classList.add('invisible');
+        drawerOverlay.classList.remove('opacity-50');
+      });
+    });
+  </script>
+</body>
+</html>

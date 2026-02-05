@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About GDJ Logistics - Global Freight & Warehousing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Sora', 'sans-serif']
+          },
+          colors: { 
+            brand: '#5B21B6',
+            accent: '#0EA5E9'
+          },
+          backgroundImage: {
+            'gradient-brand': 'linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%)',
+            'gradient-accent': 'linear-gradient(135deg, #0EA5E9 0%, #00D9FF 100%)',
+            'gradient-dark': 'linear-gradient(135deg, #1F2937 0%, #111827 100%)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    a, button {
+      position: relative;
+      overflow: hidden;
+    }
+    a:not(footer *):hover::before, button:not(footer *):hover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+      animation: shimmer 0.6s ease-in-out;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+  <!-- Sidebar Navigation -->
+  <nav class="fixed left-0 top-0 h-screen w-64 bg-gradient-dark text-white z-50 flex flex-col shadow-2xl hidden md:flex">
+    <!-- Logo -->
+    <div class="p-6 border-b border-gray-700">
+      <a href="index.html" class="flex items-center gap-3 font-heading font-bold text-xl hover:opacity-80 transition">
+        <div class="w-10 h-10 bg-gradient-brand rounded-xl flex items-center justify-center text-white text-sm font-bold">GDJ</div>
+        <span>GDJ Logistics</span>
+      </a>
+    </div>
+    
+    <!-- Navigation Links -->
+    <ul class="flex-1 flex flex-col gap-2 p-6 overflow-y-auto">
+      <li><a href="index.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Home</a></li>
+      <li><a href="about.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">About</a></li>
+      <li><a href="services.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Services</a></li>
+      <li><a href="contact.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Contact</a></li>
+    </ul>
+    
+    <!-- Footer Info -->
+    <div class="p-6 border-t border-gray-700 text-xs text-gray-400 space-y-2">
+      <p class="font-semibold text-gray-300">Quick Contact</p>
+      <a href="tel:+442035552030" class="hover:text-brand transition">+44 (0) 203 555 2030</a>
+      <p>14 Maritime House<br>London, UK</p>
+    </div>
+  </nav>
+
+  <!-- Mobile Header -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100 md:hidden">
+    <div class="flex items-center justify-between px-6 py-4">
+      <a href="index.html" class="flex items-center gap-2 font-heading font-bold text-lg">
+        <div class="w-9 h-9 bg-gradient-brand rounded-lg flex items-center justify-center text-white text-xs font-bold">GDJ</div>
+        <span>GDJ</span>
+      </a>
+      <button id="mobile-menu-btn" class="flex flex-col gap-1.5 p-2">
+        <span class="w-6 h-0.5 bg-gray-900 transition"></span>
+        <span class="w-6 h-0.5 bg-gray-900 transition"></span>
+        <span class="w-6 h-0.5 bg-gray-900 transition"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-0 z-30 md:hidden">
+    <div id="drawer-overlay" class="absolute inset-0 bg-black opacity-0 invisible transition-all duration-300"></div>
+    <nav id="drawer-menu" class="absolute top-0 left-0 h-screen w-72 bg-gradient-dark text-white shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+      <!-- Logo -->
+      <div class="p-6 border-b border-gray-700">
+        <a href="index.html" class="flex items-center gap-3 font-heading font-bold text-xl">
+          <div class="w-10 h-10 bg-gradient-brand rounded-xl flex items-center justify-center text-white text-sm font-bold">GDJ</div>
+          <span>GDJ Logistics</span>
+        </a>
+      </div>
+      
+      <!-- Navigation Links -->
+      <ul class="flex-1 flex flex-col gap-2 p-6">
+        <li><a href="index.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Home</a></li>
+        <li><a href="about.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">About</a></li>
+        <li><a href="services.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Services</a></li>
+        <li><a href="contact.html" class="block px-4 py-3 rounded-lg text-gray-100 hover:bg-gradient-brand hover:text-white transition font-medium">Contact</a></li>
+      </ul>
+      
+      <!-- Footer Info -->
+      <div class="p-6 border-t border-gray-700 text-sm text-gray-400 space-y-3">
+        <p class="font-semibold text-gray-300">Quick Contact</p>
+        <a href="tel:+442035552030" class="hover:text-brand transition block">+44 (0) 203 555 2030</a>
+        <p>14 Maritime House<br>London, UK</p>
+      </div>
+    </nav>
+  </div>
+
+  <main class="md:ml-64">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-6 py-12 sm:py-16 md:py-20">
+      <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">Lorem Ipsum Dolor</h1>
+      <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing elit sed do eiusmod tempor.</p>
+    </section>
+
+    <!-- Company Story -->
+    <section class="bg-gray-50 py-12 sm:py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-8 sm:gap-12 items-center">
+          <div>
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80" alt="Team" class="rounded-2xl shadow-lg">
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">Lorem Ipsum</h2>
+            <p class="text-sm sm:text-base text-gray-600 mb-4">Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            <p class="text-gray-600 mb-4">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis.</p>
+            <p class="text-gray-600">Unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+      <h2 class="text-3xl font-bold mb-12">Lorem Journey</h2>
+      <div class="space-y-8">
+        <div class="flex gap-8">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-brand text-white font-bold">2011</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-2">Lorem Ipsum</h3>
+            <p class="text-gray-600">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur.</p>
+          </div>
+        </div>
+        <div class="flex gap-8">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-brand text-white font-bold">2015</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-2">Dolor Sit</h3>
+            <p class="text-gray-600">Adipiscing elit sed do eiusmod tempor incididunt ut labore dolore magna aliqua.</p>
+          </div>
+        </div>
+        <div class="flex gap-8">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-brand text-white font-bold">2019</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-2">Consectetur Amet</h3>
+            <p class="text-gray-600">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.</p>
+          </div>
+        </div>
+        <div class="flex gap-8">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-brand text-white font-bold">2023</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-2">Incididunt Ut</h3>
+            <p class="text-gray-600">Labore et dolore magna aliqua ut enim ad minim veniam quis nostrud.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="bg-gray-50 py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-12">Lorem Values</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-xl">
+            <h3 class="text-xl font-semibold mb-3">Consectetur</h3>
+            <p class="text-gray-600">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          </div>
+          <div class="bg-white p-8 rounded-xl">
+            <h3 class="text-xl font-semibold mb-3">Adipiscing</h3>
+            <p class="text-gray-600">Elit sed do eiusmod tempor incididunt ut labore et dolore magna.</p>
+          </div>
+          <div class="bg-white p-8 rounded-xl">
+            <h3 class="text-xl font-semibold mb-3">Dolor</h3>
+            <p class="text-gray-600">Sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+      <h2 class="text-3xl font-bold mb-12">By the Numbers</h2>
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <p class="text-4xl font-bold text-brand mb-2">14+</p>
+          <p class="text-gray-600">Years in business</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-bold text-brand mb-2">120+</p>
+          <p class="text-gray-600">Partner cities worldwide</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-bold text-brand mb-2">24/7</p>
+          <p class="text-gray-600">Operations desk</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-bold text-brand mb-2">3</p>
+          <p class="text-gray-600">Continents served</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-brand text-white py-16 md:py-24">
+      <div class="max-w-3xl mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to partner with GDJ?</h2>
+        <p class="text-lg mb-8 text-blue-100">Get in touch with our team to discuss your logistics needs.</p>
+        <a href="contact.html" class="inline-block px-8 py-4 bg-white text-brand rounded-lg font-semibold hover:bg-gray-50 transition">
+          Contact Us
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-dark text-gray-300 py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+        <!-- Company Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-brand rounded-xl flex items-center justify-center text-white font-bold text-sm">GDJ</div>
+            <div>
+              <h3 class="font-heading font-bold text-white text-lg">GDJ Logistics</h3>
+              <p class="text-xs text-gray-400">Global Solutions</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Providing lorem ipsum solutions globally with dolor sit amet and consectetur.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-heading font-bold text-white mb-5">Company</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="index.html" class="text-gray-400 hover:text-brand transition">Home</a></li>
+            <li><a href="about.html" class="text-gray-400 hover:text-brand transition">About</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Services</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-brand transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-heading font-bold text-white mb-5">Services</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Freight Forwarding</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Warehousing</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Customs</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-brand transition">Last-Mile</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-heading font-bold text-white mb-5">Get in Touch</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="tel:+442035552030" class="text-gray-400 hover:text-brand transition">+44 (0) 203 555 2030</a></li>
+            <li><a href="mailto:hello@gdjlogistics.com" class="text-gray-400 hover:text-brand transition">hello@gdjlogistics.com</a></li>
+            <li class="text-gray-400">14 Maritime House<br>London, UK</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+        <p>&copy; 2026 GDJ Logistics Services Ltd. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-brand transition">Privacy Policy</a>
+          <a href="#" class="hover:text-brand transition">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile drawer menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const drawerMenu = document.getElementById('drawer-menu');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      drawerMenu.classList.toggle('-translate-x-full');
+      drawerOverlay.classList.toggle('invisible');
+      drawerOverlay.classList.toggle('opacity-50');
+    });
+
+    drawerOverlay.addEventListener('click', () => {
+      drawerMenu.classList.add('-translate-x-full');
+      drawerOverlay.classList.add('invisible');
+      drawerOverlay.classList.remove('opacity-50');
+    });
+
+    document.querySelectorAll('#drawer-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        drawerMenu.classList.add('-translate-x-full');
+        drawerOverlay.classList.add('invisible');
+        drawerOverlay.classList.remove('opacity-50');
+      });
+    });
+  </script>
+</body>
+</html>
